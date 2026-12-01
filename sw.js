@@ -1,5 +1,5 @@
 /* TaskMaster Calendar Pro_v 3.8.0 | medbasha */
-const CACHE_NAME = 'taskmaster-v3-7-6';
+const CACHE_NAME = 'taskmaster-v3-8-0';
 const APP_ASSETS = [
     './',
     './index.html',
@@ -26,17 +26,14 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-    // Evita duplicar la alerta si el mensaje ya trae bloque 'notification' nativo
-    if (payload.notification) return;
-
-    const title = payload.data?.title || 'TaskMaster Alerta';
-    const body = payload.data?.body || 'Tienes un recordatorio pendiente.';
+    const title = payload.notification?.title || payload.data?.title || 'TaskMaster Alerta';
+    const body = payload.notification?.body || payload.data?.body || 'Tienes un recordatorio pendiente.';
     const tag = payload.data?.tag || 'taskmaster-push-' + Date.now();
 
     return self.registration.showNotification(title, {
         body: body,
         icon: './icon-192.png',
-        badge: './icon-192.png',
+        badge: './badge-72.png',
         vibrate: [250, 120, 250, 120, 250],
         requireInteraction: true,
         renotify: true,
