@@ -1,5 +1,5 @@
-/* TaskMaster Calendar Pro_v 3.7.5 | medbasha */
-const CACHE_NAME = 'taskmaster-v3-7-5';
+/* TaskMaster Calendar Pro_v 3.8.0 | medbasha */
+const CACHE_NAME = 'taskmaster-v3-7-6';
 const APP_ASSETS = [
     './',
     './index.html',
